@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic reset for consistent styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: 'Roboto';
+     width:100vw ;
+    height:100vh; /* Viewport height for full height */
+    background-image: url('images/bg donation.jpg'); /* Replace with your image path */
+    background-size: cover; /* Ensures the image covers the entire container */
+    background-position: center; /* Centers the image within the container */
+    background-repeat: no-repeat; /* Prevents image repetition */
+}
+
+/* Navbar container using flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #BE1010;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.navbar .logo img {
+    height: 60px; /* Adjust as needed */
+    vertical-align: middle;
+}
+
+/* Main navigation and icons container */
+.nav-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center; /* Center the links by default */
+}
+
+/* Navigation links styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Allows links to take up available space */
+}
+
+.nav-links li {
+    margin: 0 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size:1.4rem;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+.nav-links a.active {
+  color: yellow;
+  font-weight: bold; /* Example: make it bold */
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Example hover color */
+}
+
+/* Search box and user profile icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Pushes icons to the right */
+}
+
+.search-box {
+    position: relative;
+    margin-right: 1rem;
+}
+
+.search-box input {
+    border: 1px solid #ccc;
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    border-radius: 20px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+}
+
+.user-profile a {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.user-profile a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.hamburger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+#menu-toggle {
+    display: none; /* Hide the checkbox input */
+}
+
+/* Responsive design using media queries */
+@media screen and (max-width: 900px) {
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar height */
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .nav-icons {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin: 1rem 0;
+    }
+    
+    .search-box {
+        margin: 1rem 0;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+
+    /* Animate hamburger menu to a cross */
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Show the navigation content when the checkbox is checked */
+    #menu-toggle:checked ~ .nav-content {
+        transform: translateX(0);
+    }
+}
+/* Card container styling */
+.card-container {
+    background-color: rgba(66, 67, 68, 0.7); /* Grey with 70% opacity */
+    padding: 30px 90px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height:600px;
+    max-width: 1800px; /* Limits the card's maximum width for larger screens */
+}
+
+/* Left-aligned, underlined title */
+.card-title {
+    text-decoration: underline;
+    text-align: left;
+    margin-bottom: 20px;
+    padding:20px;
+    color: white;
+}
+
+/* Paragraph section styling */
+.card-content {
+    margin-bottom: 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+     background-color: #393535;
+    padding:20px;
+}
+
+.card-content p {
+    margin-bottom: 10px;
+    line-height: 2;
+    font-size: 1.2rem;
+    color: white;
+}
+
+/* Flex container for buttons */
+.card-actions {
+    display: flex; /* Arranges buttons horizontally */
+    gap: 15px; /* Adds space between the buttons */
+    flex-wrap: wrap; /* Allows buttons to wrap to a new line on smaller screens */
+    float:left;
+    justify-content: center; /* Centers buttons horizontally */
+}
+
+/* Button styling with icons */
+.icon-button {
+    display: flex;
+    gap: 8px;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #BE1010;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none; /* Removes underline for anchor tags acting as buttons */
+}
+.icon-button a{
+    text-decoration: none;
+    color:white;
+    font-size: 16px;
+}
+
+.icon-button:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.icon-button i {
+    font-size: 18px;
+    color: white; /* Color for blood icon */
+}
+
+.icon-button:last-child i {
+    color: white; /* Color for profile icon */
+}
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 400px) {
+    .card-actions {
+        flex-direction: column; /* Stacks buttons vertically on smaller screens */
+        gap: 10px;
+    }
+    .icon-button {
+        width: 100%; /* Full-width buttons when stacked */
+        justify-content: center;
+    }
+}
+.card-container1 {
+    background-color: rgba(5, 39, 13, 0.7); /* Grey with 70% opacity */
+    padding: 30px 90px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height:600px;
+    max-width: 1800px; /* Limits the card's maximum width for larger screens */
+}
+
+/* Left-aligned, underlined title */
+.card-title1 {
+    text-decoration: underline;
+    text-align: left;
+    margin-bottom: 20px;
+    padding:20px;
+    color: white;
+}
+
+/* Paragraph section styling */
+.card-content1 {
+    margin-bottom: 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+     background-color: #393535;
+    padding:20px;
+}
+
+.card-content1 p {
+    margin-bottom: 10px;
+    line-height: 2;
+    font-size: 1.2rem;
+    color: white;
+}
+
+/* Flex container for buttons */
+.card-actions1 {
+    display: flex; /* Arranges buttons horizontally */
+    gap: 15px; /* Adds space between the buttons */
+    flex-wrap: wrap; /* Allows buttons to wrap to a new line on smaller screens */
+    float:left;
+    justify-content: center; /* Centers buttons horizontally */
+}
+
+/* Button styling with icons */
+.icon-button1 {
+    display: flex;
+    gap: 8px;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #BE1010;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none; /* Removes underline for anchor tags acting as buttons */
+}
+
+.icon-button1:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+.icon-button1 a{
+    text-decoration: none;
+    color:white;
+    font-size: 16px;
+}
+
+.icon-button1 i {
+    font-size: 18px;
+    color: white; /* Color for blood icon */
+}
+
+.icon-button1:last-child i {
+    color: white; /* Color for profile icon */
+}
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 400px) {
+    .card-actions1 {
+        flex-direction: column; /* Stacks buttons vertically on smaller screens */
+        gap: 10px;
+    }
+    .icon-button1 {
+        width: 100%; /* Full-width buttons when stacked */
+        justify-content: center;
+    }
+}
+.card-container2 {
+    background-color: rgb(51, 3, 3); /* Grey with 70% opacity */
+    padding: 30px 90px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height:600px;
+    max-width: 1800px; /* Limits the card's maximum width for larger screens */
+}
+
+/* Left-aligned, underlined title */
+.card-title2 {
+    text-decoration: underline;
+    text-align: left;
+    margin-bottom: 20px;
+    padding:20px;
+    color: white;
+}
+
+/* Paragraph section styling */
+.card-content2 {
+    margin-bottom: 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+    background-color: #393535;
+    padding:20px;
+}
+
+.card-content2 p {
+    margin-bottom: 10px;
+    line-height: 2;
+    font-size: 1.2rem;
+    color: white;
+}
+
+/* Flex container for buttons */
+.card-actions2 {
+    display: flex; /* Arranges buttons horizontally */
+    gap: 15px; /* Adds space between the buttons */
+    flex-wrap: wrap; /* Allows buttons to wrap to a new line on smaller screens */
+    float:left;
+    justify-content: center; /* Centers buttons horizontally */
+}
+
+/* Button styling with icons */
+.icon-button2 {
+    display: flex;
+    gap: 8px;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 5px;
+    background-color: #BE1010;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none; /* Removes underline for anchor tags acting as buttons */
+}
+
+.icon-button2:hover {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+}
+.icon-button2 a{
+    text-decoration: none;
+    color:white;
+    font-size: 16px;
+}
+
+.icon-button2 i {
+    font-size: 18px;
+    color: white; /* Color for blood icon */
+}
+
+.icon-button2:last-child i {
+    color: white; /* Color for profile icon */
+}
+
+/* Responsive adjustments for very small screens */
+@media (max-width: 400px) {
+    .card-actions2 {
+        flex-direction: column; /* Stacks buttons vertically on smaller screens */
+        gap: 10px;
+    }
+    .icon-button2 {
+        width: 100%; /* Full-width buttons when stacked */
+        justify-content: center;
+    }
+}
+/*footer*/
+.footer {
+  background-color: #BE1010;
+  padding: 70px 0;
+  color: #fff;
+}
+
+.container1 {
+  max-width: 1170px;
+  margin: auto;
+  background-color: #BE1010;
+  padding: 0 15px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.footer-col {
+  width: 25%;
+  padding: 0 15px;
+  text-decoration: none;
+}
+
+.footer-col h4 {
+  font-size: 1.8rem;
+  text-decoration: none;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  text-decoration: none;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+
+.footer-col ul li:not(:last-child) {
+  margin-bottom: 10px;
+  list-style-type: none;
+}
+
+.footer-col ul li a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #fff;
+  list-style-type: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #008cff;
+  padding-left: 8px;
+ 
+}
+
+/* Contact Info Styles */
+.contact-item {
+  display: flex;
+  align-items: center;
+   font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.contact-item i {
+  margin-right: 10px;
+  color: #fff;
+}
+
+.contact-item span {
+  color: #fff;
+}
+
+/* Footer Bottom Styles */
+.footer-bottom {
+  border-top: 2px solid white;
+  padding-top: 20px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-copyright p {
+  color: #fff;
+  font-size: 1.4rem;
+  padding:40px;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  font-size: 4rem;
+  margin-right: 100px;
+}
+
+.social-links .social-icon {
+  color: #fff;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+  color: #008cff;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+  }
+  .footer-col {
+    width: 100%;
+    margin-bottom: 30px;
+    list-style-type: none;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
+  .footer-copyright,
+  .social-links {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-copyright p {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <!-- Hidden checkbox for hamburger menu toggle -->
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </label>
+
+        <a href="#" class="logo">
+            <img src="images/logo1.png" alt="Company Logo">
+        </a>
+
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html"  class="active">About Us</a></li>
+                <li><a href="looking.html">Looking for Blood</a></li>
+                <li><a href="organ.html">Organ Donation</a></li>
+                <li><a href="contact.html" >Contact Us</a></li>
+            </ul>
+    
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="user-profile">
+                    <a href="login.html"><i class="fas fa-user-circle"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+     <div class="card-container">
+        <h1 class="card-title">Why Donate Blood</h1>
+        <div class="card-content">
+            <p># The Most Precious Gift That One Can Give To Another Person Is The Gift Of life I.E Blood. It Is The Essence Of Life.</p>
+            <p># Your Blood Saves More Than One Life When It Is Separated Into Its Components ( Red Blood Cells, Plasma Etc).</p>
+            <p># Blood Is Needed regularly For Patients with Diseases Such As Thalassemia And Hemophilia, And Also For The Treatment Of Injuries After An Accident , Major Surgeries, Anemia , Etc.</p>
+            <p>It Improves Your Health.</p>
+        </div>
+        <br>
+        <div class="card-actions">
+            <button class="icon-button">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span>Donate Now</span>
+            </button>
+            <button class="icon-button">
+                <i class="fas fa-user-plus"></i>
+              <a href="register.html"><span>Register Now</span></a> 
+            </button>
+        </div>
+    </div>
+
+    <div class="card-container1">
+        <h1 class="card-title1">Benefits Of Donating Blood</h1>
+        <div class="card-content1">
+             <p>Less Likely To Suffer Diseases</p>
+            <p># Did You Know That People WHo Donate Blood ARe 88% Less Likely To Suffer A Heart Attack And 33% Less Likely To Acquire Any
+                <br>Type Of Cardiovascular Disease.
+            </p>
+            <p># When You Dinate Blood, It Removes 225 To 250 Milligrams Of Iron From Your Body, Hence Reducing The Risk Of Heart Disease</p>
+            <p># Blood Center Performs Numerous Tests On The Donated Blood. Therefore Regular Blood Donation Helps In Shielding You From 
+                <br>Serious Diseases.
+            </p>
+           
+        </div>
+        <br>
+        <div class="card-actions1">
+            <button class="icon-button1">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span>Donate Now</span>
+            </button>
+            <button class="icon-button1">
+                <i class="fas fa-user-plus"></i>
+                <a href="register.html"><span>Register Now</span></a> 
+            </button>
+        </div>
+    </div>
+    <div class="card-container2">
+        <h1 class="card-title2">Before You Donate</h1>
+        <div class="card-content2">
+            <p># Donating Blood Is A Safe, Simple , And Rewarding Experience That Usual Takes 30 Minutes.</p>
+            <p># To Donate Blood, Find A Blood Bank Near You Using EraktKosh Nearby Blood Bank Search. </p>
+            <p># Requirement Before Blood Donation Is That Your Weight Should Be Atleast 45 kgs , Be At Least 18 Years Old And Be HEalthy In 
+                <br>General.</p>
+            <p># If You Have Any particular Health Concerns Then Informs The Blood Bank At The Time of blood Donation.</p>
+        </div>
+        <br>
+        <div class="card-actions2">
+            <button class="icon-button2">
+                <i class="fas fa-hand-holding-heart"></i>
+                <span>Donate Now</span>
+            </button>
+            <button class="icon-button2">
+                <i class="fas fa-user-plus"></i>
+                <a href="register.html"><span>Register Now</span></a> 
+            </button>
+        </div>
+    </div>
+
+     <footer class="footer">
+      <div class="container1">
+        <div class="footer-row">
+          <!-- Quick Links Column -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Looking for Blood</a></li>
+              <li><a href="#">Blood Availability</a></li>
+              <li><a href="#">Blood Bank Directory</a></li>
+            </ul>
+          </div>
+          <!-- Services Column -->
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Want to Donate Blood</a></li>
+              <li><a href="#">Blood Donation Camps</a></li>
+              <li><a href="#">Donor Login</a></li>
+              <li><a href="#">About Blood Donation</a></li>
+              <li><a href="#">Register VBD Camp</a></li>
+            </ul>
+          </div>
+          <!-- Other Links Column -->
+          <div class="footer-col">
+            <h4>Other Links</h4>
+            <ul>
+              <li><a href="#">Blood Bank Login</a></li>
+              <li><a href="#">Add your Blood Bank</a></li>
+            </ul>
+          </div>
+          <!-- Contact Info Column -->
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>8-2-686/DR/9, Banjara Hills, Hyderabad,
+                <br>Telangana 500034
+              </span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91-869-011-0011</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>bookingorgans@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>&copy; 2008-2025 Organs booking service. All Rights Reserved.</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </footer>
+    <!-- FOOTER END -->
+
+<script src="/js/script.js"></script>
+
+</body>
+</html>

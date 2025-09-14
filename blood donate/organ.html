@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: 'Roboto';
+}
+
+/* Navbar container using flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #BE1010;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.navbar .logo img {
+    height: 60px; /* Adjust as needed */
+    vertical-align: middle;
+}
+
+/* Main navigation and icons container */
+.nav-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center; /* Center the links by default */
+}
+
+/* Navigation links styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Allows links to take up available space */
+}
+
+.nav-links li {
+    margin: 0 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size:1.4rem;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+.nav-links a.active {
+  color: yellow;
+  font-weight: bold; /* Example: make it bold */
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Example hover color */
+}
+
+/* Search box and user profile icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Pushes icons to the right */
+}
+
+.search-box {
+    position: relative;
+    margin-right: 1rem;
+}
+
+.search-box input {
+    border: 1px solid #ccc;
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    border-radius: 20px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+}
+
+.user-profile a {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.user-profile a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.hamburger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+#menu-toggle {
+    display: none; /* Hide the checkbox input */
+}
+
+/* Responsive design using media queries */
+@media screen and (max-width: 900px) {
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar height */
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .nav-icons {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin: 1rem 0;
+    }
+    
+    .search-box {
+        margin: 1rem 0;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+
+    /* Animate hamburger menu to a cross */
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Show the navigation content when the checkbox is checked */
+    #menu-toggle:checked ~ .nav-content {
+        transform: translateX(0);
+    }
+}
+/*container-1*/
+.container-1 {
+background-color: #ffe4e1; /* Light pink color */
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+text-align: center; /* Center the paragraph text */
+max-width: 100%; /* Limits the container width for larger screens */
+ height:200px;
+ padding:20px;
+           
+        }
+
+        .container-1 p1 {
+            color: #BE1010;
+            font-weight: bold;
+            font-size: 1.8em;
+            margin: 20px; /* Remove default paragraph margin */
+        }
+        .container-1 h2 {
+            color: black;
+            font-weight: bold;
+            font-size: 1.6em;
+            margin: 20px;    
+        }
+
+
+        /* Media queries for responsiveness */
+        @media (max-width: 768px) {
+            .container-1 {
+                padding: 15px;
+                max-width: 95%; /* Adjust max-width for medium screens */
+            }
+
+            .container-1 p1 {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container-1 {
+                padding: 10px;
+                max-width: 98%; /* Adjust max-width for small screens */
+            }
+
+            .container-1 p1 {
+                font-size: 0.9em;
+            }
+        }
+    .main-container {
+    display: flex;
+    flex-direction: row; 
+    max-width: 1200px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    margin:0 auto;
+}
+
+.image-container {
+    flex: 1;
+    min-width: 300px; /* Minimum width for image on large screens */
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    object-fit: cover; /* Ensures image covers the space without distortion */
+}
+
+.content-container {
+    flex: 2;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.text-content h2 {
+    margin-top: 0;
+    color: black;
+    line-height: 1.6;
+    font-size: 2rem;
+}
+
+.text-content p {
+    color: black;
+    line-height: 2;
+     font-size: 1.6rem;
+}
+
+.text-content ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: black;
+    line-height: 1.6;
+    font-size: 1.4rem;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .main-container {
+        /* Stack items vertically on smaller screens */
+        flex-direction: column; 
+    }
+
+    .image-container,
+    .content-container {
+        min-width: 100%;
+    }
+
+    .content-container {
+        padding: 20px;
+    }
+}
+.container-4 {
+           background-color: #ffe4e1;
+      
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 1800px; /* Limit maximum width for larger screens */
+            width: 100%; /* Ensure it takes full width on smaller screens */
+            text-align: center; /* Center align all text within the container */
+            box-sizing: border-box;
+        }
+
+        .container-4 h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .container-4 p {
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: black;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container-4 {
+                padding: 20px;
+            }
+
+            .container-4 h1 {
+                font-size: 1.8em;
+            }
+
+            .container-4 p {
+                font-size: 0.95em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container-4 {
+                padding: 15px;
+            }
+
+            .container-4 h1 {
+                font-size: 1.5em;
+            }
+
+            .container-4 p {
+                font-size: 0.9em;
+            }
+        }
+        /*container-5*/
+.container-5 {
+    display: flex; /* Establishes a flex container */
+    flex-direction: row; /* Arranges child items in a row on larger screens */
+    min-height: 60vh; /* Ensures the container takes up the full viewport height */
+    overflow: hidden; /* Prevents overflow issues */
+    background-color: white;
+}
+
+/* Left side styling */
+.left-side {
+    flex: 1; /* Allows the left side to grow and take up available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically centers the content wrapper */
+    padding: 2rem;
+    position: relative; /* Needed for the title centering */
+}
+
+/* Content wrapper for aligning text */
+.left-side .content-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Title styling and centering */
+.left-side .title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    color:black;
+    font-weight: 700;
+}
+
+/* Paragraph styling */
+.left-side p {
+    text-align: left;
+     color:black;
+    margin-bottom: 1rem;
+}
+
+/* Right side styling */
+.right-side {
+    flex: 1; /* Allows the right side to grow */
+}
+
+/* Full-width and full-height image */
+.right-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the entire area without distortion */
+}
+
+/* --- Responsive Behavior --- */
+/* Media query for screens smaller than 768px (e.g., tablets and mobile) */
+@media (max-width: 768px) {
+    .container-5 {
+        flex-direction: column; /* Stacks items vertically */
+    }
+
+    .left-side {
+        min-height: auto; /* Allow height to be determined by content */
+    }
+
+    .right-side {
+        order: -1; /* Puts the image at the top on mobile screens */
+        min-height: 300px; /* Ensures the image has a visible height on mobile */
+    }
+    
+    .left-side .title {
+        text-align: left; /* Aligns the title to the left on mobile for better readability */
+    }
+}
+
+/* Main container styling for responsiveness */
+.container-6 {
+    background-color: #ffe4e1;
+    max-width: 1800px; /* Sets a maximum width for large screens */
+    width: 100%; /* Occupies 90% of the viewport width on smaller screens */
+    margin: 2rem auto; /* Centers the container and adds vertical spacing */
+    padding: 2rem;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Centered title styling */
+.header {
+    text-align: center; /* Centers the text horizontally */
+    margin-bottom: 1.5rem;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: black;
+}
+
+/* Left-aligned, red subtitle styling */
+.subtitle {
+    text-align: left; /* Ensures the subtitle is aligned to the left */
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.red-text {
+    color: #BE1010; /* Sets the text color to red */
+}
+
+/* Paragraph styling */
+p {
+    text-align: left; /* Ensures the paragraph text is left-aligned */
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: black;
+}
+
+/* A media query to slightly adjust fonts for smaller screens */
+@media (max-width: 600px) {
+    .container-6 {
+        padding: 1rem;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+}
+.container-7 {
+    width:100vw ;
+    height:350px; /* Viewport height for full height */
+    background-image: url('images/d3.png'); /* Replace with your image path */
+    background-size: cover; /* Ensures the image covers the entire container */
+    background-position: center; /* Centers the image within the container */
+    background-repeat: no-repeat; /* Prevents image repetition */
+}
+ /*footer*/
+.footer {
+  background-color: #BE1010;
+  padding: 70px 0;
+  color: #fff;
+}
+
+.container1 {
+  max-width: 1170px;
+  margin: auto;
+  background-color: #BE1010;
+  padding: 0 15px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.footer-col {
+  width: 25%;
+  padding: 0 15px;
+  text-decoration: none;
+}
+
+.footer-col h4 {
+  font-size: 1.8rem;
+  text-decoration: none;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  text-decoration: none;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+
+.footer-col ul li:not(:last-child) {
+  margin-bottom: 10px;
+  list-style-type: none;
+}
+
+.footer-col ul li a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #fff;
+  list-style-type: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #008cff;
+  padding-left: 8px;
+ 
+}
+
+/* Contact Info Styles */
+.contact-item {
+  display: flex;
+  align-items: center;
+   font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.contact-item i {
+  margin-right: 10px;
+  color: #fff;
+}
+
+.contact-item span {
+  color: #fff;
+}
+
+/* Footer Bottom Styles */
+.footer-bottom {
+  border-top: 2px solid white;
+  padding-top: 20px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-copyright p {
+  color: #fff;
+  font-size: 1.4rem;
+  padding:40px;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  font-size: 4rem;
+  margin-right: 100px;
+}
+
+.social-links .social-icon {
+  color: #fff;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+  color: #008cff;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+  }
+  .footer-col {
+    width: 100%;
+    margin-bottom: 30px;
+    list-style-type: none;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
+  .footer-copyright,
+  .social-links {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-copyright p {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+}
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </label>
+
+        <a href="#" class="logo">
+            <img src="images/logo1.png" alt="Company Logo">
+        </a>
+
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="looking.html">Looking for Blood</a></li>
+                <li><a href="organ.html" class="active">Organ Donation</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+    
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="user-profile">
+                    <a href="login.html"><i class="fas fa-user-circle"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-1">
+        <p1>Ways To Donate Tissues And 
+            <br>Organs
+        </p1>
+        <h2>Organ Transplants Can Be Life-Saving ANd Can Dramatically Improve The Quality Of Life For People Who Receive Them.</h2>
+    </div>
+    <br>
+     <div class="main-container">
+        <div class="image-container">
+            <img src="images/hip-bone.jpg" alt="Descriptive alt text for image">
+        </div>
+        <br>
+        <div class="content-container">
+            <div class="text-content">
+                <h2>Register To Become A Hip Bone Donor</h2>
+                <p>
+                   To Become A Hip Bone Donor, You Must:
+                </p>
+                <ul>
+                    <li>Be Over 18 Years Old.</li>
+                    <li>Be Free Of Cancer For The Last five years</li>
+                    <li>Most the Additional Criteria Presented in Your Health Assessment With one of our friendly Team.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="container-4">
+        <h1>How Do I Donate?</h1>
+        <p>Bone Donor Health Assessment Hours Are monday To friday From 10.00 AM To 6.30Pm. Please Allow Up To 30 minutes To complete The 
+            <br>Health Assessment Over The Phone. If You're Eligible To Donate We Will Send You And Surgeon A Letter To Confirm This.
+            <br>To view The Questions That will Be Asked -<a href="#">Click Here.</a>
+        </p>
+        <p>Additional Information Can Be Found In This <a href="#">Leaflet.</a>
+        </p>
+        <p>Contact Us On 0800 2 DONATE (0800 236 628). On Email Us On <a href="#">Bonedonors@Nzblood.Co.Nz.</a> </p>
+    </div>
+
+     <div class="container-5">
+        <div class="left-side">
+            <div class="content-wrapper">
+                <h1 class="title">Become An Organ Donor</h1>
+                <p>
+                   Organ Transplants Can Be Life-Saving And Can Dramatically Improve The 
+                   <br>Quality Of Life For People Who Receive Them. In New Zealand It is possible
+                   <br>To donate Your Heart, Lungs, Liver kidney and Pancreas Following Your
+                   <br>Death To Help Someone WHo Is Very Ill Or Dying.
+                </p>
+                <p>
+                  Organ Donation Is Only Possible When A Person Is On A Ventilator(Breathing Machine)
+                  <br>In An Intensive care Unit (ICU), Usually with Severe Brain Damage.
+                  <br>Less Than !% Of All Deaths Happen This Way.
+                </p>
+                <p>
+                If You want To Be An Organ Or Tissue Donor In The event Of Your Death , Have
+                <br>A Conversation With Your Family ,what Or Those People Closest To You
+                <br>And Let Them Know.
+                </p>
+                 <p>
+                    For More Information About Organ Donation Visit Www.Donor.Co.Nz Or
+                    <br>Phone 0800 4 DONOR.
+                 </p>
+            </div>
+        </div>
+        <div class="right-side">
+            <img src="images/d2.jpg" alt="A placeholder image with full width and height coverage">
+        </div>
+    </div>
+
+    <div class="container-6">
+        <div class="header">
+            <h1>Frequently Asked Questions About Organ Donation</h1>
+        </div>
+        
+        <h2 class="subtitle red-text">Can I register to become an organ donor?</h2>
+        <p>
+           When applying for or renewing your driver license, it is possible to tick a box and have 'DONOR' printed on your license. However This is only an indication of your interest in
+           <br>being an organ or tissue donor, It is not an official organ donation register.
+
+        </p>
+        <p>
+          The most important thing you can do is have a conversation about donation with your family, when or those people closest to you and let them know your wishes. if you are
+          <br>Ever in a situation where donation is possible, doctors will discuss donation with your family and ask your family about your wishes.
+           
+        </p>
+        
+        <h2 class="subtitle red-text">If I become an organ donor, will I have to donate everything?</h2>
+        
+        <h2 class="subtitle red-text">Am I too old to be an organ donor?</h2>
+       
+    </div>
+
+     <div class="container-7">
+        <!-- The image will be set as a background-image in CSS -->
+    </div>
+    <footer class="footer">
+      <div class="container1">
+        <div class="footer-row">
+          <!-- Quick Links Column -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Looking for Blood</a></li>
+              <li><a href="#">Blood Availability</a></li>
+              <li><a href="#">Blood Bank Directory</a></li>
+            </ul>
+          </div>
+          <!-- Services Column -->
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Want to Donate Blood</a></li>
+              <li><a href="#">Blood Donation Camps</a></li>
+              <li><a href="#">Donor Login</a></li>
+              <li><a href="#">About Blood Donation</a></li>
+              <li><a href="#">Register VBD Camp</a></li>
+            </ul>
+          </div>
+          <!-- Other Links Column -->
+          <div class="footer-col">
+            <h4>Other Links</h4>
+            <ul>
+              <li><a href="#">Blood Bank Login</a></li>
+              <li><a href="#">Add your Blood Bank</a></li>
+            </ul>
+          </div>
+          <!-- Contact Info Column -->
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>8-2-686/DR/9, Banjara Hills, Hyderabad,
+                <br>Telangana 500034
+              </span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91-869-011-0011</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>bookingorgans@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>&copy; 2008-2025 Organs booking service. All Rights Reserved.</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </footer>
+    <!-- FOOTER END -->
+
+
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

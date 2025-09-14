@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: 'Roboto';
+}
+
+/* Navbar container using flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #BE1010;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.navbar .logo img {
+    height: 60px; /* Adjust as needed */
+    vertical-align: middle;
+}
+
+/* Main navigation and icons container */
+.nav-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center; /* Center the links by default */
+}
+
+/* Navigation links styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Allows links to take up available space */
+}
+
+.nav-links li {
+    margin: 0 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size:1.4rem;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+.nav-links a.active {
+  color: yellow;
+  font-weight: bold; /* Example: make it bold */
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Example hover color */
+}
+
+/* Search box and user profile icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Pushes icons to the right */
+}
+
+.search-box {
+    position: relative;
+    margin-right: 1rem;
+}
+
+.search-box input {
+    border: 1px solid #ccc;
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    border-radius: 20px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+}
+
+.user-profile a {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.user-profile a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.hamburger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+#menu-toggle {
+    display: none; /* Hide the checkbox input */
+}
+
+/* Responsive design using media queries */
+@media screen and (max-width: 900px) {
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar height */
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .nav-icons {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin: 1rem 0;
+    }
+    
+    .search-box {
+        margin: 1rem 0;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+
+    /* Animate hamburger menu to a cross */
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Show the navigation content when the checkbox is checked */
+    #menu-toggle:checked ~ .nav-content {
+        transform: translateX(0);
+    }
+}
+/* The hero container to hold the image and content */
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Set height to 100% of the viewport height */
+  overflow: hidden; /* Hide anything that overflows */
+}
+
+/* The full-width background image */
+.hero-image {
+  width: 100%;
+  height: 1000px;
+  object-fit: cover; /* Maintain aspect ratio and cover the container */
+  object-position: center; /* Center the image in the container */
+}
+
+/* The overlay for the text and button */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center; /* Center content vertically */
+  justify-content: flex-start; /* Align content to the left */
+  padding: 0 5%;
+  box-sizing: border-box;
+}
+
+/* Container for the text and button to manage alignment */
+.hero-content {
+  color: white;
+  text-align: left;
+  max-width: 600px; /* Limit content width on larger screens */
+}
+
+/* Styling for the main heading */
+.hero-content h1 {
+  font-size: 3rem; /* Responsive font size */
+  font-weight: bold;
+  color: #BE1010; /* Red color */
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+/* Styling for the paragraph text */
+.hero-content p {
+  font-size: 2.5vw; /* Responsive font size */
+  margin-bottom: 40px;
+}
+
+/* Styling for the call-to-action button */
+.cta-button {
+  display: inline-block;
+  background-color: #BE1010;
+  color: white;
+  text-decoration: none;
+  font-size: 1.5vw;
+  padding: 15px 30px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+.cta-button:hover {
+  background-color: #cc0000;
+}
+
+/* Media query for smaller screens, like phones */
+@media (max-width: 768px) {
+  .hero-overlay {
+    justify-content: center; /* Center content horizontally on smaller screens */
+    text-align: center;
+  }
+  
+  .hero-content h1 {
+    font-size: 8vw; /* Adjust font size for mobile */
+  }
+  
+  .hero-content p {
+    font-size: 4vw; /* Adjust font size for mobile */
+  }
+  
+  .cta-button {
+    font-size: 4vw;
+  }
+}
+/*container-1*/
+.container-1 {
+background-color: #ffe4e1; /* Light pink color */
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+text-align: center; /* Center the paragraph text */
+max-width: 100%; /* Limits the container width for larger screens */
+ height:200px;
+ padding:20px;
+           
+        }
+
+        .container-1 p {
+            color: #BE1010;
+            font-weight: bold;
+            font-size: 1.8em;
+            margin: 20px; /* Remove default paragraph margin */
+        }
+
+        /* Media queries for responsiveness */
+        @media (max-width: 768px) {
+            .container-1 {
+                padding: 15px;
+                max-width: 95%; /* Adjust max-width for medium screens */
+            }
+
+            .container-1 p {
+                font-size: 1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container-1 {
+                padding: 10px;
+                max-width: 98%; /* Adjust max-width for small screens */
+            }
+
+            .container-1 p {
+                font-size: 0.9em;
+            }
+        }
+/* --- Container 2 Main Layout --- */
+.container-2 {
+  display: flex; /* Use Flexbox for the main two-column structure */
+  gap: 20px; /* Space between the image and the cards */
+  max-width: 1800px;
+  margin: auto;
+  background-color: rgb(251, 223, 227);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+/* Left column for the image */
+.image-column {
+  flex: 1; /* Make the image column take up available space */
+  display: flex;
+}
+
+.image-column img {
+  width: 100%; /* Image takes up the full width of its column */
+  height: 100%; /* Image takes up the full height of its column */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+}
+
+/* Right column for the cards */
+.cards-column {
+  flex: 1; /* Make the cards column take up available space */
+}
+
+/* --- Cards Grid Layout --- */
+.cards-grid {
+  display: grid; /* Use Grid for arranging the four cards */
+  grid-template-columns: 1fr 1fr; /* Two columns of equal width */
+  gap: 20px; /* Space between cards */
+  height: 100%; /* Ensure the grid takes up the full height of its parent */
+}
+
+/* Individual card styling */
+.card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex; /* Flexbox for title and paragraphs within each card */
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --- Responsiveness for smaller screens --- */
+@media (max-width: 768px) {
+  .container-2 {
+    flex-direction: column; /* Stack columns vertically on smaller screens */
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr; /* Cards stack vertically on smaller screens */
+  }
+}  
+ /* The main container-3 for the entire component */
+  .container-3 {
+    display: flex;
+    align-items: center; /* Vertically center the items */
+    background-color: #fff;
+    border-radius: 8px;
+    max-width: 1200px;
+    margin: 20px auto;
+    overflow: hidden;
+  }
+
+  /* Image section styling */
+  .image-section {
+    flex: 1; /* Allow the image section to grow and take up available space */
+    min-width: 300px; /* Prevent the image from shrinking too much on larger screens */
+  }
+  
+  .image-section img {
+    max-width: 100%;
+    height: auto;
+    display: block; /* Removes extra space below the image */
+  }
+
+  /* Text content section styling */
+  .text-content {
+    flex: 1; /* Allow the text section to grow */
+    padding: 30px;
+    background-color: #BE1010;
+    height:500px;
+    margin:30px;
+    padding:30px;
+  }
+
+  .text-content h2 {
+    margin-bottom: 15px;
+    font-size: 2em;
+    color: white;
+    line-height: 2;
+  }
+
+  .text-content p {
+    margin-bottom: 15px;
+    color: white;
+    line-height: 2;
+  }
+
+  /* Responsive behavior for small screens */
+  @media (max-width: 768px) {
+    .container-3 {
+      flex-direction: column; /* Stack the items vertically */
+    }
+
+    .image-section {
+      min-width: 100%; /* Image takes full width when stacked */
+    }
+
+    .text-content {
+      padding: 20px; /* Adjust padding for smaller screens */
+    }
+  } 
+  .container-4 {
+            background-color: rgb(245, 204, 210);
+      
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 1800px; /* Limit maximum width for larger screens */
+            width: 100%; /* Ensure it takes full width on smaller screens */
+            text-align: center; /* Center align all text within the container */
+            box-sizing: border-box;
+        }
+
+        .container-4 h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .container-4 p {
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: black;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container-4 {
+                padding: 20px;
+            }
+
+            .container-4 h1 {
+                font-size: 1.8em;
+            }
+
+            .container-4 p {
+                font-size: 0.95em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container-4 {
+                padding: 15px;
+            }
+
+            .container-4 h1 {
+                font-size: 1.5em;
+            }
+
+            .container-4 p {
+                font-size: 0.9em;
+            }
+        }
+  /*footer*/
+.footer {
+  background-color: #BE1010;
+  padding: 70px 0;
+  color: #fff;
+}
+
+.container1 {
+  max-width: 1170px;
+  margin: auto;
+  background-color: #BE1010;
+  padding: 0 15px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.footer-col {
+  width: 25%;
+  padding: 0 15px;
+  text-decoration: none;
+}
+
+.footer-col h4 {
+  font-size: 1.8rem;
+  text-decoration: none;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  text-decoration: none;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+
+.footer-col ul li:not(:last-child) {
+  margin-bottom: 10px;
+  list-style-type: none;
+}
+
+.footer-col ul li a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #fff;
+  list-style-type: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #008cff;
+  padding-left: 8px;
+ 
+}
+
+/* Contact Info Styles */
+.contact-item {
+  display: flex;
+  align-items: center;
+   font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.contact-item i {
+  margin-right: 10px;
+  color: #fff;
+}
+
+.contact-item span {
+  color: #fff;
+}
+
+/* Footer Bottom Styles */
+.footer-bottom {
+  border-top: 2px solid white;
+  padding-top: 20px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-copyright p {
+  color: #fff;
+  font-size: 1.4rem;
+  padding:40px;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  font-size: 4rem;
+  margin-right: 100px;
+}
+
+.social-links .social-icon {
+  color: #fff;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+  color: #008cff;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+  }
+  .footer-col {
+    width: 100%;
+    margin-bottom: 30px;
+    list-style-type: none;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
+  .footer-copyright,
+  .social-links {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-copyright p {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <!-- Hidden checkbox for hamburger menu toggle -->
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </label>
+
+        <a href="#" class="logo">
+            <img src="images/logo1.png" alt="Company Logo">
+        </a>
+
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="looking.html" class="active">Looking for Blood</a></li>
+                <li><a href="organ.html">Organ Donation</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+    
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="user-profile">
+                    <a href="login.html"><i class="fas fa-user-circle"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-container">
+  <img src="images/blood bg3.jpg" alt="Blood cells" class="hero-image">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h1>ALL
+        <br> ABOUT
+        <br> BLOOD</h1>
+      <a href="register.html" class="cta-button">Am I Eligible?</a>
+    </div>
+  </div>
+</div>
+
+
+<div class="container-1">
+        <p>The Need For Blood Is Constant, ANd Because There's No Substitute For Blood, New 
+          <br>  Zealand Relies On the Generosity Of Everyday Heroes Like You To Make Sure
+           <br> There's Enough Available For Those Who Need It.
+        </p>
+    </div>
+
+    <div class="container-2">
+  <div class="image-column">
+    <img src="images/lfd.jpg" alt="Full size image">
+  </div>
+  <div class="cards-column">
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <div class="card">
+        <h3>Red Blood Cells</h3>
+        <br>
+        <p>Red Blood Cells Carry
+        <br>Oxygen Through The Body  
+        </p>
+        <br>
+        <p>Red Blood Cells Must Be 
+        <br>Transfused Within 35 Days 
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <h3>White Blood cells </h3>
+        <br>
+        <p>White Blood Cells Help
+        <br>Defend the Body from 
+        <br>Disease And Foreign
+        <br>Matter.
+        </p>
+        <br>
+        <p>White Blood Cells LAst 24 Hours</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <h3>Platelets</h3>
+        <br>
+        <p>Platelets Have Unique
+         <br>Blood Clotting Properties.   
+        </p>
+        <br>
+        <p>Platelets Must Be 
+          <br>Transfused Within 7 days  
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card">
+        <h3>Plasma</h3>
+        <br>
+        <p>Plasma MAkes Up Over Half 
+         <br>The Volume Of Blood And Is 
+         <br>PAcked Full Of Proteins And
+         <br>Antibodies.
+        </p>
+        <br>
+        <p>Plasma CAn Be Frozen For 
+          <br>Up To 2 Years Or Made Into 
+          <br>11 Lifesaving Products.  
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-3">
+  <div class="image-section">
+    <img src="images/d1.png" alt="Placeholder Image">
+  </div>
+  <div class="text-content">
+    <h2>Why Your blood Group Is Important</h2>
+    <p>
+     Did You Know We Have Two Main Blood Group Systems Which Help Decide
+     <br>Who Gets Your Blood ? The ABO System ANd The Rh(D) Type.
+    </p>
+    <p>
+     The Combination Of These Two Systems Give Us The Eight Commonly- 
+     <br>KNown Blood Types: A+, A-, B+, B-, O+, O-,AB+, AB-.
+    </p>
+    <p>
+     Knowing The right Blood Type To Give A PAtient CAn Prevent
+     <br> Complications Following A Blood Transfusion For Doctors And Surgeons.
+    </p>
+    <p>
+     Do You Know What Blood Type You Are? Check Of The Givers/ Receivers
+     <br>Chart To see Who You're Compatible With.
+    </p>
+  </div>
+</div>
+
+ <div class="container-4">
+        <h1>What's My Type?</h1>
+        <p>Your Blood type is inherited from your biological parents, similiar to how your hair and eye colour are 
+          <br>determined. It all comes doen to genetics!
+          <h1>ABO Blood Group System</h1>
+        </p>
+        <p>A and B genes, within the ABO system, Are co-domiant, meaning that they will be expressed wherever the 
+          <br>gene is present. However, The O gene will only be expressed in the absence of an A and B gene.
+          <h1>Rh(D) Blood Group System</h1>
+        </p>
+        <p>The Rh(D) gene is also domiant and will be expressed if inherited from either parent. If you do not  carry the
+          <br>Rh(D) gene you will be Rh(D) negative.</p>
+    </div>
+
+     <footer class="footer">
+      <div class="container1">
+        <div class="footer-row">
+          <!-- Quick Links Column -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Looking for Blood</a></li>
+              <li><a href="#">Blood Availability</a></li>
+              <li><a href="#">Blood Bank Directory</a></li>
+            </ul>
+          </div>
+          <!-- Services Column -->
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Want to Donate Blood</a></li>
+              <li><a href="#">Blood Donation Camps</a></li>
+              <li><a href="#">Donor Login</a></li>
+              <li><a href="#">About Blood Donation</a></li>
+              <li><a href="#">Register VBD Camp</a></li>
+            </ul>
+          </div>
+          <!-- Other Links Column -->
+          <div class="footer-col">
+            <h4>Other Links</h4>
+            <ul>
+              <li><a href="#">Blood Bank Login</a></li>
+              <li><a href="#">Add your Blood Bank</a></li>
+            </ul>
+          </div>
+          <!-- Contact Info Column -->
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>8-2-686/DR/9, Banjara Hills, Hyderabad,
+                <br>Telangana 500034
+              </span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91-869-011-0011</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>bookingorgans@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>&copy; 2008-2025 Organs booking service. All Rights Reserved.</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </footer>
+    <!-- FOOTER END -->
+      <script src="/js/script.js"></script>
+    </body>
+    </html>

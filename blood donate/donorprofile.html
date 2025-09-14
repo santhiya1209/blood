@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    font-family: 'Roboto';
+}
+
+/* Navbar container using flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #BE1010;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo styling */
+.navbar .logo img {
+    height: 60px; /* Adjust as needed */
+    vertical-align: middle;
+}
+
+/* Main navigation and icons container */
+.nav-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center; /* Center the links by default */
+}
+
+/* Navigation links styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-grow: 1; /* Allows links to take up available space */
+}
+
+.nav-links li {
+    margin: 0 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size:1.4rem;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+.nav-links a.active {
+  color: yellow;
+  font-weight: bold; /* Example: make it bold */
+}
+
+.nav-links a:hover {
+    color: #007bff; /* Example hover color */
+}
+
+/* Search box and user profile icons */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Pushes icons to the right */
+}
+
+.search-box {
+    position: relative;
+    margin-right: 1rem;
+}
+
+.search-box input {
+    border: 1px solid #ccc;
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    border-radius: 20px;
+    outline: none;
+    transition: width 0.3s ease;
+    width: 150px;
+}
+
+.search-box input:focus {
+    width: 200px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+}
+
+.user-profile a {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.user-profile a:hover {
+    color: #007bff;
+}
+
+/* Hamburger menu styling (hidden on desktop) */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.hamburger-menu .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+}
+
+#menu-toggle {
+    display: none; /* Hide the checkbox input */
+}
+
+/* Responsive design using media queries */
+@media screen and (max-width: 900px) {
+    .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 80px; /* Adjust based on navbar height */
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .nav-links li {
+        margin: 1rem 0;
+    }
+    
+    .nav-icons {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin: 1rem 0;
+    }
+    
+    .search-box {
+        margin: 1rem 0;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+
+    /* Animate hamburger menu to a cross */
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    #menu-toggle:checked + .hamburger-menu .bar:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Show the navigation content when the checkbox is checked */
+    #menu-toggle:checked ~ .nav-content {
+        transform: translateX(0);
+    }
+}
+/* Main container layout using Flexbox for responsiveness */
+.main-container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    margin:0 auto;
+}
+
+.left-panel {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.right-panel img {
+    width: 60%;
+    height: 50%;
+    object-fit: cover;
+}
+
+/* Left panel content styling */
+.content-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: black;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.paragraph {
+    font-size: 1rem;
+    color: black;
+    margin-bottom: 30px;
+}
+
+/* Form styling */
+#profile-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: black;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    font-size: 1rem;
+    transition: border-bottom-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-bottom-color: #007bff;
+}
+
+/* Underline effect on input fields */
+.input-group input[type="email"],
+.input-group input[type="text"],
+.input-group input[type="password"] {
+    background-color: transparent;
+}
+
+.input-group input::placeholder {
+    color: black;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#send-code-btn {
+    background-color: #BE1010;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+#send-code-btn:hover {
+    background-color: #4cae4c;
+}
+
+#create-profile-btn {
+    background-color: #BE1010;
+    color: #fff;
+    margin-top: 20px;
+}
+
+#create-profile-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive design using Media Queries */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .right-panel {
+        order: -1; /* Puts image on top for smaller screens */
+        height: 250px;
+    }
+
+    .left-panel {
+        padding: 30px;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* Modal/Popup styling */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: #5cb85c;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #777;
+    text-decoration: none;
+}
+/*footer*/
+.footer {
+  background-color: #BE1010;
+  padding: 70px 0;
+  color: #fff;
+}
+
+.container1 {
+  max-width: 1170px;
+  margin: auto;
+  background-color: #BE1010;
+  padding: 0 15px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.footer-col {
+  width: 25%;
+  padding: 0 15px;
+  text-decoration: none;
+}
+
+.footer-col h4 {
+  font-size: 1.8rem;
+  text-decoration: none;
+  margin-bottom: 35px;
+  font-weight: 500;
+  position: relative;
+}
+
+.footer-col h4::before {
+  content: '';
+  position: absolute;
+  text-decoration: none;
+  left: 0;
+  bottom: -10px;
+  height: 2px;
+  box-sizing: border-box;
+  width: 50px;
+}
+
+.footer-col ul li:not(:last-child) {
+  margin-bottom: 10px;
+  list-style-type: none;
+}
+
+.footer-col ul li a {
+  font-size: 1.2rem;
+  text-decoration: none;
+  color: #fff;
+  list-style-type: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #008cff;
+  padding-left: 8px;
+ 
+}
+
+/* Contact Info Styles */
+.contact-item {
+  display: flex;
+  align-items: center;
+   font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.contact-item i {
+  margin-right: 10px;
+  color: #fff;
+}
+
+.contact-item span {
+  color: #fff;
+}
+
+/* Footer Bottom Styles */
+.footer-bottom {
+  border-top: 2px solid white;
+  padding-top: 20px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-copyright p {
+  color: #fff;
+  font-size: 1.4rem;
+  padding:40px;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  font-size: 4rem;
+  margin-right: 100px;
+}
+
+.social-links .social-icon {
+  color: #fff;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.social-links .social-icon:hover {
+  color: #008cff;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+  }
+  .footer-col {
+    width: 100%;
+    margin-bottom: 30px;
+    list-style-type: none;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
+  .footer-copyright,
+  .social-links {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+  .footer-copyright p {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <!-- Hidden checkbox for hamburger menu toggle -->
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </label>
+
+        <a href="#" class="logo">
+            <img src="images/logo1.png" alt="Company Logo">
+        </a>
+
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="looking.html">Looking for Blood</a></li>
+                <li><a href="organ.html">Organ Donation</a></li>
+                <li><a href="contact.html"  class="active">Contact Us</a></li>
+            </ul>
+    
+            <div class="nav-icons">
+                <div class="search-box">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div class="user-profile">
+                    <a href="login.html"><i class="fas fa-user-circle"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+     <div class="main-container">
+        <div class="left-panel">
+            <div class="content-wrapper">
+                <h1 class="title">Donor Profile</h1>
+                <p class="subtitle">Please Enter Your Details</p>
+                <p class="paragraph">
+                   The Email And Password Used To Create A Donor Profile For This App Will Also Automatically Become Your Website Appointment Login
+                </p>
+                <form id="profile-form">
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="button" id="send-code-btn">Send Verification Code</button>
+                    <div class="input-group">
+                        <label for="verification-code">Verification Code</label>
+                        <input type="text" id="verification-code" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirm-password">Confirm New Password</label>
+                        <input type="password" id="confirm-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="first-name">First Name</label>
+                        <input type="text" id="first-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="last-name">Last Name</label>
+                        <input type="text" id="last-name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="dob">Date of Birth (dd/mm/yyyy)</label>
+                        <input type="text" id="dob" placeholder="dd/mm/yyyy" required>
+                    </div>
+                    <button type="submit" id="create-profile-btn">Create Profile</button>
+                </form>
+            </div>
+        </div>
+        <div class="right-panel">
+            <img src="images/login.png" alt="Illustration">
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <h2>Success!</h2>
+                <p>Profile successfully created.</p>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+      <div class="container1">
+        <div class="footer-row">
+          <!-- Quick Links Column -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Looking for Blood</a></li>
+              <li><a href="#">Blood Availability</a></li>
+              <li><a href="#">Blood Bank Directory</a></li>
+            </ul>
+          </div>
+          <!-- Services Column -->
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Want to Donate Blood</a></li>
+              <li><a href="#">Blood Donation Camps</a></li>
+              <li><a href="#">Donor Login</a></li>
+              <li><a href="#">About Blood Donation</a></li>
+              <li><a href="#">Register VBD Camp</a></li>
+            </ul>
+          </div>
+          <!-- Other Links Column -->
+          <div class="footer-col">
+            <h4>Other Links</h4>
+            <ul>
+              <li><a href="#">Blood Bank Login</a></li>
+              <li><a href="#">Add your Blood Bank</a></li>
+            </ul>
+          </div>
+          <!-- Contact Info Column -->
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>8-2-686/DR/9, Banjara Hills, Hyderabad,
+                <br>Telangana 500034
+              </span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+91-869-011-0011</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>bookingorgans@gmail.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>&copy; 2008-2025 Organs booking service. All Rights Reserved.</p>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+    </footer>
+    <!-- FOOTER END -->
+    <script src="/js/script.js"></script>
+    </body>
+    </html>
